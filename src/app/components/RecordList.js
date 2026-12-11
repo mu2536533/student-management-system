@@ -1,0 +1,58 @@
+import styles from "../page.module.css";
+import { modules, label } from "../config/modules";
+
+export default function RecordList({ active, rows = {}, filtered = [], search, setSearch, editRow, deleteRow }) {
+  const item = modules[active];
+  if (!item) return null; // Dashboard irratti table hin mul'atu
+
+  const students = rows.students ?? [];
+  const total = rows[active]?.length ?? 0;
+  const studentName = (id) => students.find((student) => student.$id === id)?.fullName || id;
+  const show = (row, field) =>
+    field === "studentId" ? studentName(row[field]) : row[field] === 0 ? 0 : row[field] || "—";
+
+  return (
+    <div className={styles.panel}>
+      <div className={styles.listHeader}>
+        <h2>{item.title} <span>({total})</span></h2>
+        <input
+          placeholder={`Search ${item.title.toLowerCase()}`}
+          value={search ?? ""}
+          onChange={(e) => setSearch(e.target.value)}
+        />
+      </div>
+
+      {filtered.length === 0 ? (
+        <p className={styles.hint}>No records found.</p>
+      ) : (
+        <div className={styles.tableWrap}>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                <th>#</th>
+                {item.fields.map((field) => (
+                  <th key={field}>{field === "studentId" ? "Student" : label(field)}</th>
+                ))}
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              {filtered.map((row, index) => (
+                <tr key={row.$id}>
+                  <td>{index + 1}</td>
+                  {item.fields.map((field) => (
+                    <td key={field}>{show(row, field)}</td>
+                  ))}
+                  <td className={styles.actions}>
+                    <button type="button" className={styles.secondary} onClick={() => editRow(row)}>Edit</button>
+                    <button type="button" className={styles.danger} onClick={() => deleteRow(row)}>Delete</button>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+}

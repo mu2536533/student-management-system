@@ -1,3 +1,4 @@
+import Link from "next/link";
 import styles from "../page.module.css";
 
 export default function LoginForm({ login, setLogin, signIn, message }) {
@@ -13,6 +14,9 @@ export default function LoginForm({ login, setLogin, signIn, message }) {
           <button className={styles.primary}>Login</button>
         </form>
         {message && <p className={styles.message}>{message}</p>}
+        <p style={{ marginTop: 16, textAlign: "center" }}>
+          Barataa dha? <Link href="/register">Asitti galmaa'i</Link>
+        </p>
       </section>
     </main>
   );

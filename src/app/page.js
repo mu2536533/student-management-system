@@ -34,7 +34,8 @@ export default function Home() {
           <RecordForm active={records.active} form={records.form} setForm={records.setForm}
             editingId={records.editingId} rows={records.rows} saveRow={records.saveRow} cancelEdit={records.cancelEdit} />
           <RecordList active={records.active} rows={records.rows} filtered={records.filtered}
-            search={records.search} setSearch={records.setSearch} editRow={records.editRow} deleteRow={records.deleteRow} />
+  search={records.search} setSearch={records.setSearch} editRow={records.editRow}
+  deleteRow={records.deleteRow} approveRow={records.approveRow} />
         </section>
       )}
     </main>

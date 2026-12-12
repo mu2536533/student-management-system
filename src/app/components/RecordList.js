@@ -9,9 +9,21 @@ export default function RecordList({ active, rows = {}, filtered = [], search, s
   const students = rows.students ?? [];
   const total = rows[active]?.length ?? 0;
   const studentName = (id) => students.find((student) => student.$id === id)?.fullName || id;
-  const show = (row, field) =>
-    field === "studentId" ? studentName(row[field]) : row[field] === 0 ? 0 : row[field] || "—";
-
+  const show = (row, field) => {
+  if (field === "studentId") return studentName(row[field]);
+  if (field === "status") {
+    const cls = {
+      Present: styles.approved,
+      Paid: styles.approved,
+      Late: styles.pending,
+      Partial: styles.pending,
+      Absent: styles.danger2,
+      Unpaid: styles.danger2,
+    }[row.status];
+    return <span className={cls}>{row.status || "—"}</span>;
+  }
+  return row[field] === 0 ? 0 : row[field] || "—";
+};
   return (
     <div className={styles.panel}>
       <div className={styles.listHeader}>

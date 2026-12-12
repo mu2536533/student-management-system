@@ -65,22 +65,21 @@ export default function useRecords(setMessage) {
       setMessage("Record deleted."); await loadData();
     } catch (error) { setMessage(error.message); }
   }
-
+  async function approveRow(row) {
+    try {
+      await tablesDB.updateRow({
+        databaseId,
+        tableId: modules[active].tableId,
+        rowId: row.$id,
+        data: { approval: "approved" },
+      });
+      setMessage("Student approved.");
+      await loadData();
+    } catch (error) { setMessage(error.message); }
+  }
   const filtered = active === "dashboard" ? [] : (rows[active] || []).filter((row) =>
     modules[active].fields.some((field) => String(row[field] || "").toLowerCase().includes(search.toLowerCase())));
 
   return { active, rows, form, setForm, editingId, search, setSearch, filtered,
     loadData, reset, changeModule, saveRow, editRow, cancelEdit, deleteRow, approveRow };
-}
-async function approveRow(row) {
-  try {
-    await tablesDB.updateRow({
-      databaseId,
-      tableId: modules[active].tableId,
-      rowId: row.$id,
-      data: { approval: "approved" },
-    });
-    setMessage("Student approved.");
-    await loadData();
-  } catch (error) { setMessage(error.message); }
 }

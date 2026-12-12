@@ -1,5 +1,5 @@
 :root {
-  --background: #ffffff;
+  --background: #black;
   --foreground: #171717;
 }
 
@@ -50,7 +50,7 @@ a {
 .form input,
 .form select {
   color: #0f172a;
-  background: #ffffff;
+  background: black;
   color-scheme: light;
 }
 .tableWrap {
@@ -85,4 +85,13 @@ a {
 .actions {
   display: flex;
   gap: 8px;
+}
+input {
+  color: #111;
+  background: #fff;
+}
+
+input:-webkit-autofill {
+  -webkit-box-shadow: 0 0 0 1000px #fff inset;
+  -webkit-text-fill-color: #111;
 }

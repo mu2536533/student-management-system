@@ -39,9 +39,9 @@ export default function Register() {
     return (
       <main className={styles.app}>
         <div className={styles.panel}>
-          <h2>Galmeen kee ergameera ✅</h2>
-          <p>Admin mirkaneessee booda barataa galmaa'aa ta'ta.</p>
-          <Link href="/">Gara fuula duraa</Link>
+          <h2>your registration has been submitted ✅</h2>
+          <p> The Student will be registered after admin approval.</p>
+          <Link href="/">go to the next page.</Link>
         </div>
       </main>
     );

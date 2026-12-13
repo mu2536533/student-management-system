@@ -15,7 +15,7 @@ export default function LoginForm({ login, setLogin, signIn, message }) {
         </form>
         {message && <p className={styles.message}>{message}</p>}
         <p style={{ marginTop: 16, textAlign: "center" }}>
-          Barataa dha? <Link href="/register">Asitti galmaa'i</Link>
+          i am student <Link href="/register">register here!</Link>
         </p>
       </section>
     </main>
